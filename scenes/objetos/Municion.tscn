@@ -1,0 +1,35 @@
+[gd_scene load_steps=4 format=3]
+
+[sub_resource type="SphereShape3D" id="ColisionMunicion"]
+radius = 0.6
+
+[sub_resource type="BoxMesh" id="MallaMunicion"]
+size = Vector3(0.3, 0.14, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="MaterialMunicion"]
+albedo_color = Color(1, 0.55, 0.15, 1)
+roughness = 0.4
+emission_enabled = true
+emission = Color(1, 0.55, 0.15, 1)
+emission_energy_multiplier = 1.0
+
+[node name="Municion" type="Area3D"]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1, 0)
+shape = SubResource("ColisionMunicion")
+
+[node name="Giro" type="Node3D" parent="."]
+position = Vector3(0, 1, 0)
+
+[node name="MallaMunicion" type="MeshInstance3D" parent="Giro"]
+mesh = SubResource("MallaMunicion")
+material_override = SubResource("MaterialMunicion")
+
+[node name="Luz" type="OmniLight3D" parent="."]
+position = Vector3(0, 1, 0)
+light_color = Color(1, 0.55, 0.15, 1)
+light_energy = 0.5
+omni_range = 3.0

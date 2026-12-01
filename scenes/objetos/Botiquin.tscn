@@ -1,0 +1,46 @@
+[gd_scene load_steps=6 format=3]
+
+[sub_resource type="SphereShape3D" id="ColisionBotiquin"]
+radius = 0.6
+
+[sub_resource type="BoxMesh" id="MallaBotiquin"]
+size = Vector3(0.36, 0.22, 0.26)
+
+[sub_resource type="BoxMesh" id="MallaCruz"]
+size = Vector3(0.1, 0.1, 0.28)
+
+[sub_resource type="StandardMaterial3D" id="MaterialBotiquin"]
+albedo_color = Color(0.9, 0.9, 0.9, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="MaterialCruz"]
+albedo_color = Color(0.9, 0.1, 0.1, 1)
+emission_enabled = true
+emission = Color(0.9, 0.1, 0.1, 1)
+emission_energy_multiplier = 1.5
+
+[node name="Botiquin" type="Area3D"]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1, 0)
+shape = SubResource("ColisionBotiquin")
+
+[node name="Giro" type="Node3D" parent="."]
+position = Vector3(0, 1, 0)
+
+[node name="Caja" type="MeshInstance3D" parent="Giro"]
+mesh = SubResource("MallaBotiquin")
+material_override = SubResource("MaterialBotiquin")
+
+[node name="Cruz" type="MeshInstance3D" parent="Giro"]
+position = Vector3(0, 0.12, 0)
+mesh = SubResource("MallaCruz")
+material_override = SubResource("MaterialCruz")
+
+[node name="Luz" type="OmniLight3D" parent="."]
+position = Vector3(0, 1, 0)
+light_color = Color(1, 0.9, 0.9, 1)
+light_energy = 0.5
+omni_range = 3.0

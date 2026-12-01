@@ -1,0 +1,239 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/juego.gd" id="1_game"]
+[ext_resource type="PackedScene" path="res://scenes/Laberinto.tscn" id="2_maze"]
+[ext_resource type="PackedScene" path="res://scenes/Jugador.tscn" id="3_player"]
+
+[node name="Juego" type="Node3D"]
+script = ExtResource("1_game")
+
+[node name="Mundo" type="Node3D" parent="."]
+
+[node name="Laberinto" parent="Mundo" instance=ExtResource("2_maze")]
+
+[node name="Jugador" parent="Mundo" instance=ExtResource("3_player")]
+position = Vector3(1.5, 0, 1.5)
+
+[node name="Enemigos" type="Node3D" parent="Mundo"]
+
+[node name="Objetos" type="Node3D" parent="Mundo"]
+
+[node name="Interfaz" type="CanvasLayer" parent="."]
+
+[node name="EstructuraEditor" type="Control" parent="Interfaz"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="HUD" type="Control" parent="Interfaz/EstructuraEditor"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Vineta" type="TextureRect" parent="Interfaz/EstructuraEditor/HUD"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 1
+
+[node name="DestelloDanio" type="ColorRect" parent="Interfaz/EstructuraEditor/HUD"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.8, 0, 0, 0.0)
+mouse_filter = 2
+
+[node name="SuperiorIzquierda" type="VBoxContainer" parent="Interfaz/EstructuraEditor/HUD"]
+offset_left = 20.0
+offset_top = 14.0
+theme_override_constants/separation = 2
+
+[node name="Fichas" type="Label" parent="Interfaz/EstructuraEditor/HUD/SuperiorIzquierda"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "FICHAS  0 / 10"
+
+[node name="Nivel" type="Label" parent="Interfaz/EstructuraEditor/HUD/SuperiorIzquierda"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "NIVEL 1 · SECTOR DE INGRESO"
+
+[node name="Vidas" type="Label" parent="Interfaz/EstructuraEditor/HUD/SuperiorIzquierda"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "VIDAS: 3"
+
+[node name="Puntos" type="Label" parent="Interfaz/EstructuraEditor/HUD/SuperiorIzquierda"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "PUNTOS: 0"
+
+[node name="InferiorIzquierda" type="VBoxContainer" parent="Interfaz/EstructuraEditor/HUD"]
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -100.0
+offset_right = 320.0
+offset_bottom = -18.0
+theme_override_constants/separation = 5
+
+[node name="BarraVida" type="HBoxContainer" parent="Interfaz/EstructuraEditor/HUD/InferiorIzquierda"]
+layout_mode = 2
+
+[node name="Etiqueta" type="Label" parent="Interfaz/EstructuraEditor/HUD/InferiorIzquierda/BarraVida"]
+layout_mode = 2
+text = "VIDA"
+custom_minimum_size = Vector2(110, 0)
+
+[node name="Progreso" type="ProgressBar" parent="Interfaz/EstructuraEditor/HUD/InferiorIzquierda/BarraVida"]
+layout_mode = 2
+custom_minimum_size = Vector2(170, 14)
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="BarraResistencia" type="HBoxContainer" parent="Interfaz/EstructuraEditor/HUD/InferiorIzquierda"]
+layout_mode = 2
+
+[node name="Etiqueta" type="Label" parent="Interfaz/EstructuraEditor/HUD/InferiorIzquierda/BarraResistencia"]
+layout_mode = 2
+text = "RESISTENCIA"
+custom_minimum_size = Vector2(110, 0)
+
+[node name="Progreso" type="ProgressBar" parent="Interfaz/EstructuraEditor/HUD/InferiorIzquierda/BarraResistencia"]
+layout_mode = 2
+custom_minimum_size = Vector2(170, 14)
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="BarraLinterna" type="HBoxContainer" parent="Interfaz/EstructuraEditor/HUD/InferiorIzquierda"]
+layout_mode = 2
+
+[node name="Etiqueta" type="Label" parent="Interfaz/EstructuraEditor/HUD/InferiorIzquierda/BarraLinterna"]
+layout_mode = 2
+text = "LINTERNA"
+custom_minimum_size = Vector2(110, 0)
+
+[node name="Progreso" type="ProgressBar" parent="Interfaz/EstructuraEditor/HUD/InferiorIzquierda/BarraLinterna"]
+layout_mode = 2
+custom_minimum_size = Vector2(170, 14)
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="Municion" type="Label" parent="Interfaz/EstructuraEditor/HUD"]
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -360.0
+offset_top = -60.0
+offset_right = -24.0
+offset_bottom = -16.0
+theme_override_font_sizes/font_size = 28
+text = "MUNICIÓN  12 / 36"
+horizontal_alignment = 2
+
+[node name="MensajeRadio" type="Label" parent="Interfaz/EstructuraEditor/HUD"]
+anchor_left = 0.1
+anchor_right = 0.9
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -130.0
+offset_bottom = -90.0
+theme_override_font_sizes/font_size = 22
+text = "Capitán Mendoza: \"Diez fichas, sargento.\""
+horizontal_alignment = 1
+
+[node name="Mira" type="ColorRect" parent="Interfaz/EstructuraEditor/HUD"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 2.0
+offset_bottom = 2.0
+color = Color(1, 1, 1, 0.7)
+mouse_filter = 2
+
+[node name="Overlay" type="Control" parent="Interfaz/EstructuraEditor"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="FondoOscuro" type="ColorRect" parent="Interfaz/EstructuraEditor/Overlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.78)
+
+[node name="Centrado" type="CenterContainer" parent="Interfaz/EstructuraEditor/Overlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Contenido" type="VBoxContainer" parent="Interfaz/EstructuraEditor/Overlay/Centrado"]
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="TituloOverlay" type="Label" parent="Interfaz/EstructuraEditor/Overlay/Centrado/Contenido"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "PAUSA"
+horizontal_alignment = 1
+
+[node name="DescripcionOverlay" type="Label" parent="Interfaz/EstructuraEditor/Overlay/Centrado/Contenido"]
+layout_mode = 2
+custom_minimum_size = Vector2(560, 0)
+theme_override_font_sizes/font_size = 20
+text = "Los infectados esperan..."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ControlVolumen" type="VBoxContainer" parent="Interfaz/EstructuraEditor/Overlay/Centrado/Contenido"]
+layout_mode = 2
+visible = false
+
+[node name="EtiquetaVolumen" type="Label" parent="Interfaz/EstructuraEditor/Overlay/Centrado/Contenido/ControlVolumen"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Volumen: 80%"
+
+[node name="DeslizadorVolumen" type="HSlider" parent="Interfaz/EstructuraEditor/Overlay/Centrado/Contenido/ControlVolumen"]
+layout_mode = 2
+custom_minimum_size = Vector2(320, 26)
+max_value = 1.0
+step = 0.05
+value = 0.8
+
+[node name="Botones" type="VBoxContainer" parent="Interfaz/EstructuraEditor/Overlay/Centrado/Contenido"]
+layout_mode = 2
+theme_override_constants/separation = 8
+size_flags_horizontal = 4
+
+[node name="Continuar" type="Button" parent="Interfaz/EstructuraEditor/Overlay/Centrado/Contenido/Botones"]
+layout_mode = 2
+text = "CONTINUAR"
+
+[node name="ReiniciarNivel" type="Button" parent="Interfaz/EstructuraEditor/Overlay/Centrado/Contenido/Botones"]
+layout_mode = 2
+text = "REINICIAR NIVEL"
+
+[node name="MenuPrincipal" type="Button" parent="Interfaz/EstructuraEditor/Overlay/Centrado/Contenido/Botones"]
+layout_mode = 2
+text = "MENÚ PRINCIPAL"
+

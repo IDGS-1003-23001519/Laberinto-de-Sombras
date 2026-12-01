@@ -1,0 +1,225 @@
+[gd_scene format=3 uid="uid://cnt7i0lykos23"]
+
+[ext_resource type="Script" uid="uid://cojnqvw05vryr" path="res://scripts/menu.gd" id="1_menu"]
+
+[node name="Menu" type="Control" unique_id=1626058165]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Fondo" type="ColorRect" parent="." unique_id=451461496]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.008, 0.012, 0.025, 1)
+
+[node name="Resplandor" type="ColorRect" parent="." unique_id=971520836]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2
+anchor_top = 0.08
+anchor_right = 0.8
+anchor_bottom = 0.92
+offset_left = -253.0
+offset_top = -46.6
+offset_right = 253.0
+offset_bottom = 51.599976
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.22, 0.025, 0.04, 0.22)
+
+[node name="BarrasDecorativas" type="Control" parent="." unique_id=1648210611]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BarraSuperior" type="ColorRect" parent="BarrasDecorativas" unique_id=1700785461]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.08
+anchor_top = 0.18
+anchor_right = 0.52
+anchor_bottom = 0.2
+rotation = -0.12
+mouse_filter = 2
+color = Color(0.45, 0.035, 0.05, 0.35)
+
+[node name="BarraInferior" type="ColorRect" parent="BarrasDecorativas" unique_id=1057372514]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.58
+anchor_top = 0.78
+anchor_right = 1.08
+anchor_bottom = 0.8
+rotation = -0.12
+mouse_filter = 2
+color = Color(0.45, 0.035, 0.05, 0.35)
+
+[node name="ContenedorCentrado" type="CenterContainer" parent="." unique_id=1933347836]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Contenido" type="VBoxContainer" parent="ContenedorCentrado" unique_id=1228459882]
+custom_minimum_size = Vector2(440, 560)
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Titulo" type="Label" parent="ContenedorCentrado/Contenido" unique_id=1466025024]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.12, 0.14, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 42
+text = "LABERINTO DE SOMBRAS"
+horizontal_alignment = 1
+
+[node name="Subtitulo" type="Label" parent="ContenedorCentrado/Contenido" unique_id=1156770475]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.65, 0.72, 1)
+theme_override_font_sizes/font_size = 18
+text = "Survival horror · Beta"
+horizontal_alignment = 1
+
+[node name="Separador" type="Control" parent="ContenedorCentrado/Contenido" unique_id=1966206647]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="PanelPrincipal" type="VBoxContainer" parent="ContenedorCentrado/Contenido" unique_id=846092052]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BotonJugar" type="Button" parent="ContenedorCentrado/Contenido/PanelPrincipal" unique_id=446865858]
+custom_minimum_size = Vector2(320, 50)
+layout_mode = 2
+text = "JUGAR"
+
+[node name="BotonNiveles" type="Button" parent="ContenedorCentrado/Contenido/PanelPrincipal" unique_id=38907562]
+custom_minimum_size = Vector2(320, 50)
+layout_mode = 2
+text = "NIVELES"
+
+[node name="BotonAjustes" type="Button" parent="ContenedorCentrado/Contenido/PanelPrincipal" unique_id=420490146]
+custom_minimum_size = Vector2(320, 50)
+layout_mode = 2
+text = "AJUSTES"
+
+[node name="BotonSalir" type="Button" parent="ContenedorCentrado/Contenido/PanelPrincipal" unique_id=629977638]
+custom_minimum_size = Vector2(320, 50)
+layout_mode = 2
+text = "SALIR"
+
+[node name="PanelNiveles" type="VBoxContainer" parent="ContenedorCentrado/Contenido" unique_id=374031199]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TituloNiveles" type="Label" parent="ContenedorCentrado/Contenido/PanelNiveles" unique_id=1223741158]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "SELECCIONA UN NIVEL"
+
+[node name="Nivel1" type="Button" parent="ContenedorCentrado/Contenido/PanelNiveles" unique_id=994974573]
+custom_minimum_size = Vector2(320, 46)
+layout_mode = 2
+text = "NIVEL 1 · SECTOR DE INGRESO"
+
+[node name="Nivel2" type="Button" parent="ContenedorCentrado/Contenido/PanelNiveles" unique_id=885281225]
+custom_minimum_size = Vector2(320, 46)
+layout_mode = 2
+text = "NIVEL 2 · ALMACENES"
+
+[node name="Nivel3" type="Button" parent="ContenedorCentrado/Contenido/PanelNiveles" unique_id=148815333]
+custom_minimum_size = Vector2(320, 46)
+layout_mode = 2
+text = "NIVEL 3 · DORMITORIOS"
+
+[node name="Nivel4" type="Button" parent="ContenedorCentrado/Contenido/PanelNiveles" unique_id=198082472]
+custom_minimum_size = Vector2(320, 46)
+layout_mode = 2
+text = "NIVEL 4 · CUARENTENA"
+
+[node name="Nivel5" type="Button" parent="ContenedorCentrado/Contenido/PanelNiveles" unique_id=1497227831]
+custom_minimum_size = Vector2(320, 46)
+layout_mode = 2
+text = "NIVEL 5 · LABORATORIO"
+
+[node name="VolverNiveles" type="Button" parent="ContenedorCentrado/Contenido/PanelNiveles" unique_id=1690468330]
+custom_minimum_size = Vector2(320, 46)
+layout_mode = 2
+text = "< VOLVER"
+
+[node name="PanelAjustes" type="VBoxContainer" parent="ContenedorCentrado/Contenido" unique_id=926979940]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TituloAjustes" type="Label" parent="ContenedorCentrado/Contenido/PanelAjustes" unique_id=2062466133]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "AJUSTES"
+
+[node name="EtiquetaVolumen" type="Label" parent="ContenedorCentrado/Contenido/PanelAjustes" unique_id=605579906]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Volumen: 80%"
+
+[node name="ControlVolumen" type="HSlider" parent="ContenedorCentrado/Contenido/PanelAjustes" unique_id=281377992]
+custom_minimum_size = Vector2(320, 28)
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.8
+
+[node name="EtiquetaPantalla" type="Label" parent="ContenedorCentrado/Contenido/PanelAjustes" unique_id=2006892583]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Pantalla:"
+
+[node name="ModoPantalla" type="OptionButton" parent="ContenedorCentrado/Contenido/PanelAjustes" unique_id=351058838]
+custom_minimum_size = Vector2(320, 40)
+layout_mode = 2
+selected = 1
+item_count = 3
+popup/item_0/text = "Pantalla completa"
+popup/item_0/id = 0
+popup/item_1/text = "Ventana grande (1280x720)"
+popup/item_1/id = 1
+popup/item_2/text = "Ventana chica (960x540)"
+popup/item_2/id = 2
+
+[node name="VolverAjustes" type="Button" parent="ContenedorCentrado/Contenido/PanelAjustes" unique_id=1928246678]
+custom_minimum_size = Vector2(320, 46)
+layout_mode = 2
+text = "< VOLVER"
+
+[node name="Creditos" type="Label" parent="." unique_id=1629161178]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 1.0
+anchor_right = 0.95
+anchor_bottom = 1.0
+offset_top = -34.0
+offset_bottom = -8.0
+theme_override_colors/font_color = Color(0.4, 0.42, 0.48, 1)
+theme_override_font_sizes/font_size = 14
+text = "Leslie Michelle Vázquez Gutiérrez · IDGS1003 · Universidad Tecnológica de León"
+horizontal_alignment = 1

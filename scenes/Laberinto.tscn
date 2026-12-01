@@ -1,0 +1,3082 @@
+[gd_scene load_steps=13 format=3]
+
+[sub_resource type="Environment" id="Environment_maze"]
+background_mode = 1
+background_color = Color(0.005, 0.006, 0.015, 1)
+ambient_light_source = 1
+ambient_light_color = Color(0.35, 0.42, 0.58, 1)
+ambient_light_energy = 0.45
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.02, 0.025, 0.04, 1)
+fog_density = 0.025
+glow_enabled = true
+glow_intensity = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_floor"]
+albedo_color = Color(0.22, 0.23, 0.26, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Mat_wall"]
+albedo_color = Color(0.39, 0.41, 0.46, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Mat_ceiling"]
+albedo_color = Color(0.09, 0.10, 0.13, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_door"]
+albedo_color = Color(0.22, 0.045, 0.04, 1)
+metallic = 0.25
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="Mat_door_lamp"]
+albedo_color = Color(1, 0.08, 0.04, 1)
+emission_enabled = true
+emission = Color(1, 0.04, 0.02, 1)
+emission_energy_multiplier = 2.5
+
+[sub_resource type="BoxMesh" id="Mesh_floor"]
+size = Vector3(45.35, 0.2, 45.35)
+
+[sub_resource type="BoxShape3D" id="Shape_floor"]
+size = Vector3(45.35, 0.2, 45.35)
+
+[sub_resource type="BoxMesh" id="Mesh_wall_h"]
+size = Vector3(3.35, 3.2, 0.35)
+
+[sub_resource type="BoxShape3D" id="Shape_wall_h"]
+size = Vector3(3.35, 3.2, 0.35)
+
+[sub_resource type="BoxMesh" id="Mesh_wall_v"]
+size = Vector3(0.35, 3.2, 3.35)
+
+[sub_resource type="BoxShape3D" id="Shape_wall_v"]
+size = Vector3(0.35, 3.2, 3.35)
+
+[node name="Laberinto" type="Node3D"]
+
+[node name="EntornoMundo" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_maze")
+
+[node name="LuzDireccional" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-60, 30, 0)
+light_color = Color(0.5, 0.6, 0.9, 1)
+light_energy = 0.08
+shadow_enabled = true
+
+[node name="Suelo" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(22.5, -0.1, 22.5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Suelo"]
+mesh = SubResource("Mesh_floor")
+surface_material_override/0 = SubResource("Mat_floor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Suelo"]
+shape = SubResource("Shape_floor")
+
+[node name="Techo" type="MeshInstance3D" parent="."]
+position = Vector3(22.5, 3.3, 22.5)
+mesh = SubResource("Mesh_floor")
+surface_material_override/0 = SubResource("Mat_ceiling")
+
+[node name="Paredes" type="Node3D" parent="."]
+
+[node name="Pared_001" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(1.500, 1.6, 0.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_001"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_001"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_002" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(0.000, 1.6, 1.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_002"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_002"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_003" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(4.500, 1.6, 0.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_003"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_003"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_004" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(3.000, 1.6, 1.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_004"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_004"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_005" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(7.500, 1.6, 0.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_005"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_005"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_006" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(10.500, 1.6, 0.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_006"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_006"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_007" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(9.000, 1.6, 1.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_007"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_007"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_008" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(13.500, 1.6, 0.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_008"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_008"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_009" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(16.500, 1.6, 0.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_009"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_009"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_010" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(19.500, 1.6, 0.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_010"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_010"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_011" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(22.500, 1.6, 0.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_011"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_011"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_012" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(25.500, 1.6, 0.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_012"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_012"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_013" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(28.500, 1.6, 0.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_013"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_013"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_014" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(27.000, 1.6, 1.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_014"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_014"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_015" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(31.500, 1.6, 0.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_015"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_015"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_016" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(34.500, 1.6, 0.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_016"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_016"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_017" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(37.500, 1.6, 0.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_017"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_017"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_018" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(40.500, 1.6, 0.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_018"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_018"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_019" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(43.500, 1.6, 0.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_019"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_019"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_020" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(45.000, 1.6, 1.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_020"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_020"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_021" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(0.000, 1.6, 4.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_021"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_021"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_022" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(6.000, 1.6, 4.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_022"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_022"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_023" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(10.500, 1.6, 3.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_023"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_023"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_024" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(9.000, 1.6, 4.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_024"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_024"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_025" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(13.500, 1.6, 3.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_025"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_025"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_026" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(19.500, 1.6, 3.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_026"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_026"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_027" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(22.500, 1.6, 3.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_027"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_027"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_028" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(21.000, 1.6, 4.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_028"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_028"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_029" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(27.000, 1.6, 4.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_029"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_029"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_030" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(31.500, 1.6, 3.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_030"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_030"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_031" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(30.000, 1.6, 4.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_031"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_031"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_032" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(34.500, 1.6, 3.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_032"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_032"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_033" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(37.500, 1.6, 3.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_033"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_033"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_034" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(40.500, 1.6, 3.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_034"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_034"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_035" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(45.000, 1.6, 4.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_035"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_035"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_036" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(1.500, 1.6, 6.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_036"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_036"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_037" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(0.000, 1.6, 7.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_037"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_037"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_038" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(4.500, 1.6, 6.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_038"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_038"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_039" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(9.000, 1.6, 7.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_039"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_039"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_040" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(13.500, 1.6, 6.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_040"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_040"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_041" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(12.000, 1.6, 7.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_041"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_041"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_042" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(16.500, 1.6, 6.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_042"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_042"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_043" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(25.500, 1.6, 6.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_043"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_043"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_044" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(24.000, 1.6, 7.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_044"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_044"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_045" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(28.500, 1.6, 6.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_045"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_045"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_046" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(30.000, 1.6, 7.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_046"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_046"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_047" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(34.500, 1.6, 6.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_047"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_047"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_048" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(37.500, 1.6, 6.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_048"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_048"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_049" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(40.500, 1.6, 6.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_049"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_049"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_050" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(39.000, 1.6, 7.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_050"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_050"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_051" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(45.000, 1.6, 7.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_051"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_051"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_052" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(0.000, 1.6, 10.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_052"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_052"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_053" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(4.500, 1.6, 9.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_053"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_053"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_054" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(7.500, 1.6, 9.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_054"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_054"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_055" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(6.000, 1.6, 10.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_055"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_055"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_056" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(12.000, 1.6, 10.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_056"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_056"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_057" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(16.500, 1.6, 9.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_057"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_057"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_058" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(15.000, 1.6, 10.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_058"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_058"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_059" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(19.500, 1.6, 9.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_059"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_059"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_060" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(22.500, 1.6, 9.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_060"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_060"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_061" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(27.000, 1.6, 10.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_061"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_061"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_062" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(31.500, 1.6, 9.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_062"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_062"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_063" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(30.000, 1.6, 10.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_063"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_063"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_064" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(34.500, 1.6, 9.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_064"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_064"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_065" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(39.000, 1.6, 10.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_065"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_065"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_066" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(43.500, 1.6, 9.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_066"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_066"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_067" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(45.000, 1.6, 10.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_067"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_067"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_068" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(1.500, 1.6, 12.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_068"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_068"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_069" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(0.000, 1.6, 13.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_069"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_069"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_070" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(3.000, 1.6, 13.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_070"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_070"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_071" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(7.500, 1.6, 12.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_071"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_071"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_072" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(6.000, 1.6, 13.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_072"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_072"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_073" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(12.000, 1.6, 13.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_073"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_073"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_074" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(16.500, 1.6, 12.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_074"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_074"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_075" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(22.500, 1.6, 12.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_075"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_075"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_076" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(21.000, 1.6, 13.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_076"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_076"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_077" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(25.500, 1.6, 12.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_077"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_077"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_078" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(24.000, 1.6, 13.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_078"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_078"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_079" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(30.000, 1.6, 13.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_079"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_079"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_080" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(34.500, 1.6, 12.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_080"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_080"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_081" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(33.000, 1.6, 13.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_081"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_081"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_082" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(37.500, 1.6, 12.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_082"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_082"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_083" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(40.500, 1.6, 12.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_083"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_083"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_084" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(42.000, 1.6, 13.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_084"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_084"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_085" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(45.000, 1.6, 13.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_085"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_085"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_086" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(0.000, 1.6, 16.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_086"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_086"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_087" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(3.000, 1.6, 16.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_087"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_087"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_088" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(10.500, 1.6, 15.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_088"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_088"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_089" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(13.500, 1.6, 15.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_089"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_089"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_090" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(16.500, 1.6, 15.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_090"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_090"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_091" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(19.500, 1.6, 15.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_091"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_091"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_092" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(28.500, 1.6, 15.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_092"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_092"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_093" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(27.000, 1.6, 16.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_093"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_093"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_094" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(37.500, 1.6, 15.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_094"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_094"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_095" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(36.000, 1.6, 16.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_095"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_095"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_096" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(40.500, 1.6, 15.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_096"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_096"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_097" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(45.000, 1.6, 16.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_097"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_097"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_098" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(0.000, 1.6, 19.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_098"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_098"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_099" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(4.500, 1.6, 18.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_099"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_099"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_100" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(7.500, 1.6, 18.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_100"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_100"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_101" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(6.000, 1.6, 19.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_101"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_101"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_102" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(10.500, 1.6, 18.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_102"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_102"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_103" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(13.500, 1.6, 18.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_103"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_103"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_104" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(18.000, 1.6, 19.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_104"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_104"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_105" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(21.000, 1.6, 19.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_105"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_105"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_106" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(25.500, 1.6, 18.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_106"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_106"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_107" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(27.000, 1.6, 19.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_107"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_107"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_108" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(30.000, 1.6, 19.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_108"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_108"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_109" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(33.000, 1.6, 19.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_109"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_109"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_110" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(40.500, 1.6, 18.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_110"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_110"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_111" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(43.500, 1.6, 18.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_111"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_111"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_112" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(45.000, 1.6, 19.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_112"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_112"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_113" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(0.000, 1.6, 22.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_113"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_113"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_114" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(3.000, 1.6, 22.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_114"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_114"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_115" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(7.500, 1.6, 21.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_115"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_115"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_116" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(13.500, 1.6, 21.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_116"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_116"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_117" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(12.000, 1.6, 22.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_117"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_117"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_118" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(18.000, 1.6, 22.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_118"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_118"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_119" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(21.000, 1.6, 22.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_119"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_119"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_120" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(24.000, 1.6, 22.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_120"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_120"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_121" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(28.500, 1.6, 21.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_121"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_121"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_122" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(30.000, 1.6, 22.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_122"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_122"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_123" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(34.500, 1.6, 21.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_123"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_123"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_124" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(37.500, 1.6, 21.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_124"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_124"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_125" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(40.500, 1.6, 21.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_125"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_125"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_126" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(39.000, 1.6, 22.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_126"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_126"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_127" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(42.000, 1.6, 22.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_127"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_127"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_128" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(45.000, 1.6, 22.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_128"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_128"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_129" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(0.000, 1.6, 25.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_129"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_129"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_130" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(4.500, 1.6, 24.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_130"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_130"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_131" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(3.000, 1.6, 25.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_131"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_131"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_132" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(7.500, 1.6, 24.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_132"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_132"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_133" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(10.500, 1.6, 24.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_133"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_133"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_134" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(9.000, 1.6, 25.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_134"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_134"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_135" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(12.000, 1.6, 25.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_135"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_135"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_136" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(15.000, 1.6, 25.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_136"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_136"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_137" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(21.000, 1.6, 25.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_137"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_137"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_138" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(25.500, 1.6, 24.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_138"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_138"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_139" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(27.000, 1.6, 25.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_139"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_139"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_140" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(31.500, 1.6, 24.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_140"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_140"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_141" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(30.000, 1.6, 25.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_141"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_141"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_142" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(34.500, 1.6, 24.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_142"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_142"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_143" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(39.000, 1.6, 25.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_143"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_143"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_144" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(45.000, 1.6, 25.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_144"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_144"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_145" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(0.000, 1.6, 28.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_145"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_145"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_146" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(6.000, 1.6, 28.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_146"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_146"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_147" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(9.000, 1.6, 28.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_147"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_147"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_148" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(16.500, 1.6, 27.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_148"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_148"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_149" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(19.500, 1.6, 27.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_149"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_149"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_150" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(25.500, 1.6, 27.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_150"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_150"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_151" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(30.000, 1.6, 28.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_151"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_151"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_152" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(33.000, 1.6, 28.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_152"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_152"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_153" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(37.500, 1.6, 27.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_153"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_153"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_154" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(39.000, 1.6, 28.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_154"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_154"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_155" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(43.500, 1.6, 27.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_155"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_155"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_156" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(42.000, 1.6, 28.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_156"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_156"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_157" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(45.000, 1.6, 28.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_157"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_157"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_158" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(0.000, 1.6, 31.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_158"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_158"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_159" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(4.500, 1.6, 30.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_159"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_159"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_160" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(3.000, 1.6, 31.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_160"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_160"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_161" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(10.500, 1.6, 30.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_161"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_161"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_162" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(9.000, 1.6, 31.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_162"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_162"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_163" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(13.500, 1.6, 30.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_163"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_163"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_164" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(16.500, 1.6, 30.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_164"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_164"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_165" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(15.000, 1.6, 31.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_165"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_165"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_166" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(22.500, 1.6, 30.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_166"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_166"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_167" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(21.000, 1.6, 31.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_167"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_167"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_168" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(28.500, 1.6, 30.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_168"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_168"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_169" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(27.000, 1.6, 31.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_169"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_169"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_170" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(30.000, 1.6, 31.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_170"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_170"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_171" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(36.000, 1.6, 31.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_171"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_171"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_172" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(39.000, 1.6, 31.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_172"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_172"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_173" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(45.000, 1.6, 31.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_173"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_173"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_174" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(0.000, 1.6, 34.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_174"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_174"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_175" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(3.000, 1.6, 34.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_175"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_175"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_176" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(7.500, 1.6, 33.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_176"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_176"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_177" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(9.000, 1.6, 34.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_177"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_177"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_178" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(12.000, 1.6, 34.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_178"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_178"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_179" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(16.500, 1.6, 33.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_179"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_179"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_180" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(18.000, 1.6, 34.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_180"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_180"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_181" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(21.000, 1.6, 34.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_181"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_181"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_182" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(25.500, 1.6, 33.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_182"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_182"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_183" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(27.000, 1.6, 34.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_183"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_183"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_184" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(34.500, 1.6, 33.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_184"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_184"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_185" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(33.000, 1.6, 34.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_185"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_185"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_186" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(36.000, 1.6, 34.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_186"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_186"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_187" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(40.500, 1.6, 33.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_187"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_187"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_188" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(42.000, 1.6, 34.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_188"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_188"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_189" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(45.000, 1.6, 34.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_189"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_189"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_190" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(0.000, 1.6, 37.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_190"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_190"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_191" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(4.500, 1.6, 36.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_191"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_191"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_192" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(3.000, 1.6, 37.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_192"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_192"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_193" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(6.000, 1.6, 37.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_193"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_193"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_194" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(9.000, 1.6, 37.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_194"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_194"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_195" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(13.500, 1.6, 36.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_195"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_195"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_196" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(12.000, 1.6, 37.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_196"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_196"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_197" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(15.000, 1.6, 37.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_197"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_197"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_198" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(18.000, 1.6, 37.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_198"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_198"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_199" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(22.500, 1.6, 36.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_199"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_199"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_200" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(24.000, 1.6, 37.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_200"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_200"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_201" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(27.000, 1.6, 37.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_201"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_201"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_202" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(31.500, 1.6, 36.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_202"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_202"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_203" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(37.500, 1.6, 36.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_203"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_203"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_204" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(39.000, 1.6, 37.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_204"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_204"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_205" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(45.000, 1.6, 37.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_205"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_205"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_206" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(0.000, 1.6, 40.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_206"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_206"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_207" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(6.000, 1.6, 40.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_207"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_207"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_208" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(12.000, 1.6, 40.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_208"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_208"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_209" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(15.000, 1.6, 40.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_209"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_209"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_210" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(19.500, 1.6, 39.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_210"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_210"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_211" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(22.500, 1.6, 39.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_211"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_211"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_212" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(21.000, 1.6, 40.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_212"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_212"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_213" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(28.500, 1.6, 39.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_213"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_213"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_214" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(27.000, 1.6, 40.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_214"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_214"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_215" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(31.500, 1.6, 39.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_215"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_215"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_216" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(34.500, 1.6, 39.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_216"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_216"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_217" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(36.000, 1.6, 40.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_217"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_217"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_218" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(40.500, 1.6, 39.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_218"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_218"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_219" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(42.000, 1.6, 40.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_219"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_219"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_220" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(45.000, 1.6, 40.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_220"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_220"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_221" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(1.500, 1.6, 42.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_221"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_221"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_222" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(0.000, 1.6, 43.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_222"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_222"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_223" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(1.500, 1.6, 45.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_223"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_223"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_224" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(4.500, 1.6, 45.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_224"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_224"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_225" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(7.500, 1.6, 42.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_225"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_225"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_226" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(7.500, 1.6, 45.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_226"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_226"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_227" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(10.500, 1.6, 42.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_227"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_227"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_228" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(10.500, 1.6, 45.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_228"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_228"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_229" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(13.500, 1.6, 45.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_229"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_229"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_230" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(16.500, 1.6, 42.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_230"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_230"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_231" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(16.500, 1.6, 45.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_231"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_231"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_232" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(18.000, 1.6, 43.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_232"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_232"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_233" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(19.500, 1.6, 45.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_233"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_233"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_234" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(22.500, 1.6, 45.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_234"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_234"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_235" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(25.500, 1.6, 42.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_235"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_235"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_236" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(25.500, 1.6, 45.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_236"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_236"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_237" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(28.500, 1.6, 45.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_237"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_237"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_238" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(31.500, 1.6, 42.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_238"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_238"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_239" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(30.000, 1.6, 43.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_239"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_239"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Pared_240" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(31.500, 1.6, 45.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_240"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_240"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_241" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(34.500, 1.6, 45.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_241"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_241"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_242" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(37.500, 1.6, 42.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_242"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_242"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_243" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(37.500, 1.6, 45.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_243"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_243"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_244" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(40.500, 1.6, 45.000)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_244"]
+mesh = SubResource("Mesh_wall_h")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_244"]
+shape = SubResource("Shape_wall_h")
+
+[node name="Pared_245" type="StaticBody3D" parent="Paredes"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(45.000, 1.6, 43.500)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Pared_245"]
+mesh = SubResource("Mesh_wall_v")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Pared_245"]
+shape = SubResource("Shape_wall_v")
+
+[node name="Salida" type="Node3D" parent="."]
+
+[node name="PisoSalida" type="StaticBody3D" parent="Salida"]
+position = Vector3(42, -0.1, 47)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Salida/PisoSalida"]
+mesh = SubResource("Mesh_floor")
+surface_material_override/0 = SubResource("Mat_floor")
+scale = Vector3(0.14, 1, 0.13)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Salida/PisoSalida"]
+shape = SubResource("Shape_floor")
+scale = Vector3(0.14, 1, 0.13)
+
+[node name="Puerta" type="StaticBody3D" parent="Salida"]
+collision_layer = 1
+collision_mask = 0
+position = Vector3(43.5, 1.6, 45)
+
+[node name="MallaPuerta" type="MeshInstance3D" parent="Salida/Puerta"]
+mesh = SubResource("Mesh_wall_h")
+scale = Vector3(0.88, 1, 1)
+surface_material_override/0 = SubResource("Mat_door")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Salida/Puerta"]
+shape = SubResource("Shape_wall_h")
+scale = Vector3(0.88, 1, 1)
+
+[node name="LuzIndicadora" type="MeshInstance3D" parent="Salida/Puerta"]
+position = Vector3(0, 0.9, -0.22)
+mesh = SubResource("Mesh_wall_h")
+scale = Vector3(0.15, 0.05, 0.2)
+surface_material_override/0 = SubResource("Mat_door_lamp")
+
+[node name="Etiqueta3D" type="Label3D" parent="Salida/Puerta"]
+position = Vector3(0, 0.4, -0.24)
+rotation = Vector3(0, 3.14159, 0)
+text = "SALIDA"
+font_size = 64
+pixel_size = 0.005
+modulate = Color(1, 0.2, 0.15, 1)
+
+[node name="LuzPuerta" type="OmniLight3D" parent="Salida/Puerta"]
+position = Vector3(0, 0.3, -1)
+light_color = Color(1, 0.1, 0.08, 1)
+light_energy = 0.7
+omni_range = 5.0
+
+[node name="AreaSalida" type="Area3D" parent="Salida"]
+collision_layer = 0
+collision_mask = 2
+position = Vector3(43.5, 1, 47.2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Salida/AreaSalida"]
+shape = SubResource("Shape_floor")
+scale = Vector3(0.08, 10, 0.06)

@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/objetos/Ficha.tscn" id="1_ficha"]
+[ext_resource type="PackedScene" path="res://scenes/objetos/Bateria.tscn" id="2_bateria"]
+[ext_resource type="PackedScene" path="res://scenes/objetos/Municion.tscn" id="3_municion"]
+[ext_resource type="PackedScene" path="res://scenes/objetos/Botiquin.tscn" id="4_botiquin"]
+
+[node name="CatalogoObjetos" type="Node3D"]
+
+[node name="Ficha" parent="." instance=ExtResource("1_ficha")]
+position = Vector3(0, 0, 0)
+
+[node name="Bateria" parent="." instance=ExtResource("2_bateria")]
+position = Vector3(2, 0, 0)
+
+[node name="Municion" parent="." instance=ExtResource("3_municion")]
+position = Vector3(4, 0, 0)
+
+[node name="Botiquin" parent="." instance=ExtResource("4_botiquin")]
+position = Vector3(6, 0, 0)

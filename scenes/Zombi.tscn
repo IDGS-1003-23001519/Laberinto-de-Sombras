@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://dw62wbeahkuc2"]
+
+[ext_resource type="Script" uid="uid://obqf1olmfdd4" path="res://scripts/zombi.gd" id="1_zombie"]
+
+[sub_resource type="CapsuleShape3D" id="ZombieCollision"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="BoxMesh" id="MallaTorsoZombi"]
+size = Vector3(0.5, 0.7, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="ZombieBody"]
+albedo_color = Color(0.62, 0.64, 0.6, 1)
+
+[sub_resource type="BoxMesh" id="ZombieLegMesh"]
+size = Vector3(0.42, 0.8, 0.24)
+
+[sub_resource type="StandardMaterial3D" id="ZombieDark"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+
+[sub_resource type="SphereMesh" id="ZombieHeadMesh"]
+radius = 0.17
+height = 0.34
+
+[sub_resource type="StandardMaterial3D" id="ZombieSkin"]
+albedo_color = Color(0.5, 0.56, 0.5, 1)
+
+[sub_resource type="BoxMesh" id="ZombieEyeMesh"]
+size = Vector3(0.05, 0.04, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="ZombieEyes"]
+albedo_color = Color(1, 0.1, 0.05, 1)
+emission_enabled = true
+emission = Color(1, 0.05, 0.02, 1)
+emission_energy_multiplier = 2.5
+
+[sub_resource type="BoxMesh" id="ZombieArmMesh"]
+size = Vector3(0.14, 0.62, 0.14)
+
+[node name="Zombi" type="CharacterBody3D" unique_id=825525954]
+collision_layer = 4
+script = ExtResource("1_zombie")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2036433145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("ZombieCollision")
+
+[node name="Modelo" type="Node3D" parent="." unique_id=1589881911]
+
+[node name="Torso" type="MeshInstance3D" parent="Modelo" unique_id=1956262395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, 0)
+mesh = SubResource("MallaTorsoZombi")
+surface_material_override/0 = SubResource("ZombieBody")
+
+[node name="Piernas" type="MeshInstance3D" parent="Modelo" unique_id=950303231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+mesh = SubResource("ZombieLegMesh")
+surface_material_override/0 = SubResource("ZombieDark")
+
+[node name="Cabeza" type="MeshInstance3D" parent="Modelo" unique_id=1001940589]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
+mesh = SubResource("ZombieHeadMesh")
+surface_material_override/0 = SubResource("ZombieSkin")
+
+[node name="OjoIzquierdo" type="MeshInstance3D" parent="Modelo" unique_id=934805456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 1.64, -0.15)
+mesh = SubResource("ZombieEyeMesh")
+surface_material_override/0 = SubResource("ZombieEyes")
+
+[node name="OjoDerecho" type="MeshInstance3D" parent="Modelo" unique_id=662144432]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, 1.64, -0.15)
+mesh = SubResource("ZombieEyeMesh")
+surface_material_override/0 = SubResource("ZombieEyes")
+
+[node name="PivoteBrazoIzquierdo" type="Node3D" parent="Modelo" unique_id=542959649]
+transform = Transform3D(1, 0, 0, 0, 0.16996716, -0.98544973, 0, 0.98544973, 0.16996716, -0.33, 1.4, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Modelo/PivoteBrazoIzquierdo" unique_id=819965455]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.28, 0)
+mesh = SubResource("ZombieArmMesh")
+surface_material_override/0 = SubResource("ZombieSkin")
+
+[node name="PivoteBrazoDerecho" type="Node3D" parent="Modelo" unique_id=434764302]
+transform = Transform3D(1, 0, 0, 0, 0.16996716, -0.98544973, 0, 0.98544973, 0.16996716, 0.33, 1.4, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Modelo/PivoteBrazoDerecho" unique_id=1582071786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.28, 0)
+mesh = SubResource("ZombieArmMesh")
+surface_material_override/0 = SubResource("ZombieSkin")
+
+[node name="AudioGruñido" type="AudioStreamPlayer3D" parent="." unique_id=327544270]
+volume_db = -3.0
+unit_size = 5.0
+max_distance = 28.0
